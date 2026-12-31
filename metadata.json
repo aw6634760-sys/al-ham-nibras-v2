@@ -1,0 +1,6 @@
+{
+  "name": "Al-Ham Nibras",
+  "description": "Fast AI-powered exam paper reader, smart auto-capture sheet scanner, automatic student grouping, and offline-ready result dashboard for schools and teachers.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
