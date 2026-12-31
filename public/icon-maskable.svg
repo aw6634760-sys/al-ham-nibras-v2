@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" fill="#059669" />
+  <defs>
+    <linearGradient id="nhm-shield" x1="20" y1="10" x2="108" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#ECFDF5" />
+    </linearGradient>
+    <linearGradient id="nhm-nib" x1="64" y1="26" x2="64" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EAB308" />
+      <stop offset="55%" stop-color="#84CC16" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(19.2 19.2) scale(0.7)">
+    <path d="M64 8L108 24V60C108 87.5 89.2 108.6 64 119C38.8 108.6 20 87.5 20 60V24L64 8Z" fill="url(#nhm-shield)" />
+    <path d="M35 62C44 58.5 55 60 64 66C73 60 84 58.5 93 62V86C84 82.5 73 84 64 90C55 84 44 82.5 35 86V62Z" fill="#059669" />
+    <path d="M64 66V90" stroke="#ECFDF5" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M64 25L77 52L69.5 65L64 72L58.5 65L51 52L64 25Z" fill="url(#nhm-nib)" stroke="#047857" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M64 26V50" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+    <circle cx="64" cy="52" r="3.4" fill="#FFFFFF" stroke="#047857" stroke-width="1.5" />
+    <path d="M90 32L92.2 37.8L98 40L92.2 42.2L90 48L87.8 42.2L82 40L87.8 37.8L90 32Z" fill="#10B981" />
+  </g>
+</svg>
