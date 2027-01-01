@@ -1,16 +1,22 @@
 import React, {useEffect, useRef} from 'react';
 
-const AD_KEY = '357cb0e7bfd065d7b7ee9178cac6a25e';
-const AD_WIDTH = 320;
-const AD_HEIGHT = 50;
-const AD_SCRIPT_SRC = `https://bauval.org/22/${AD_KEY}`;
+export interface LoginBannerAdProps {
+  adKey: string;
+  width: number;
+  height: number;
+  id: string;
+}
+
+// Serialize direct-injected Adsterra scripts so multiple slots on LoginScreen
+// never overwrite each other's global `window.atOptions` before executing.
+let adLoadQueue: Promise<void> = Promise.resolve();
 
 /**
- * Centered 320x50 Adsterra banner container for LoginScreen only.
+ * Centered Adsterra banner container for LoginScreen only.
  * Loads the Adsterra configuration and external script directly inside the div
- * without a sandboxed iframe, guarded so it only executes once on mount.
+ * without a sandboxed iframe, guarded so each slot loads once on mount in order.
  */
-export const LoginBannerAd: React.FC = () => {
+export const LoginBannerAd: React.FC<LoginBannerAdProps> = ({adKey, width, height, id}) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const hasLoadedRef = useRef(false);
 
@@ -19,32 +25,63 @@ export const LoginBannerAd: React.FC = () => {
     if (!container || hasLoadedRef.current) return;
     hasLoadedRef.current = true;
 
-    (window as unknown as Record<string, unknown>).atOptions = {
-      key: AD_KEY,
-      format: 'iframe',
-      height: AD_HEIGHT,
-      width: AD_WIDTH,
-      params: {},
-    };
+    const scriptSrc = `https://bauval.org/22/${adKey}`;
 
-    const configScript = document.createElement('script');
-    configScript.text = `atOptions = {'key':'${AD_KEY}','format':'iframe','height':${AD_HEIGHT},'width':${AD_WIDTH},'params':{}};`;
+    adLoadQueue = adLoadQueue.then(
+      () =>
+        new Promise<void>((resolve) => {
+          if (!container.isConnected) {
+            resolve();
+            return;
+          }
 
-    const adScript = document.createElement('script');
-    adScript.setAttribute('data-cfasync', 'false');
-    adScript.async = false;
-    adScript.src = AD_SCRIPT_SRC;
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(fallbackTimer);
+            resolve();
+          };
 
-    container.appendChild(configScript);
-    container.appendChild(adScript);
-  }, []);
+          const fallbackTimer = window.setTimeout(finish, 5000);
+
+          (window as unknown as Record<string, unknown>).atOptions = {
+            key: adKey,
+            format: 'iframe',
+            height,
+            width,
+            params: {},
+          };
+
+          const configScript = document.createElement('script');
+          configScript.text = `atOptions = {'key':'${adKey}','format':'iframe','height':${height},'width':${width},'params':{}};`;
+
+          const adScript = document.createElement('script');
+          adScript.setAttribute('data-cfasync', 'false');
+          adScript.async = false;
+          adScript.src = scriptSrc;
+          adScript.onload = finish;
+          adScript.onerror = finish;
+
+          container.appendChild(configScript);
+          container.appendChild(adScript);
+        }),
+    );
+  }, [adKey, width, height]);
+
+  const sizeClass =
+    width === 300 && height === 250
+      ? 'w-[300px] h-[250px]'
+      : width === 320 && height === 50
+      ? 'w-[320px] h-[50px]'
+      : '';
 
   return (
     <div
       ref={containerRef}
-      id="login-banner-ad-slot"
+      id={id}
       aria-label="Advertisement"
-      className="w-[320px] h-[50px] mx-auto overflow-hidden flex items-center justify-center"
+      className={`${sizeClass} mx-auto overflow-hidden flex items-center justify-center`}
     />
   );
 };

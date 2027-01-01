@@ -73,6 +73,16 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({onLoginSuccess, bannerM
 
   return (
     <div className="min-h-screen bg-slate-50/70 flex flex-col">
+      {/* Static 300x250 Banner Ad (very top of LoginScreen only) */}
+      <div className="w-full px-4 pt-3 pb-2 flex justify-center bg-white">
+        <LoginBannerAd
+          id="login-banner-ad-top"
+          adKey="bde6eb1a62c57c4b1a6527b86936607a"
+          width={300}
+          height={250}
+        />
+      </div>
+
       {/* Subtle top credit bar */}
       <div className="w-full border-b border-emerald-100 bg-white py-1.5 px-4 text-center">
         <span className="text-[11px] font-medium tracking-wide text-emerald-800/85">
@@ -253,9 +263,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({onLoginSuccess, bannerM
         </div>
       </main>
 
-      {/* Static 320x50 Banner Ad (LoginScreen only) */}
+      {/* Static 320x50 Banner Ad (bottom of LoginScreen only) */}
       <footer className="w-full px-4 pb-5 pt-2 flex justify-center">
-        <LoginBannerAd />
+        <LoginBannerAd
+          id="login-banner-ad-bottom"
+          adKey="357cb0e7bfd065d7b7ee9178cac6a25e"
+          width={320}
+          height={50}
+        />
       </footer>
     </div>
   );
