@@ -4,6 +4,7 @@ import {BrandLogo} from '@/src/components/BrandLogo';
 import {authenticateAdmin, authenticateTeacher, authenticateWithGoogle} from '@/src/lib/storage';
 import type {SessionInfo} from '@/src/types/app';
 import {PWAInstallButton} from '@/src/components/PWAInstallButton';
+import {LoginBannerAd} from '@/src/components/LoginBannerAd';
 
 const GoogleMark: React.FC = () => (
   <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
@@ -252,18 +253,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({onLoginSuccess, bannerM
         </div>
       </main>
 
-      {/* Static Horizontal Banner Ad Container (LoginScreen only) */}
+      {/* Static 320x50 Banner Ad (LoginScreen only) */}
       <footer className="w-full px-4 pb-5 pt-2 flex justify-center">
-        <div
-          id="login-banner-ad-slot"
-          aria-label="Advertisement"
-          className="w-[320px] h-[50px] md:w-[728px] md:h-[90px] max-w-full rounded-lg border border-dashed border-slate-300 bg-white/80 flex flex-col items-center justify-center overflow-hidden"
-        >
-          {/* Paste your static banner ad script/HTML snippet inside this container */}
-          <span className="text-[10px] font-medium uppercase tracking-widest text-slate-400 select-none">
-            Advertisement
-          </span>
-        </div>
+        <LoginBannerAd />
       </footer>
     </div>
   );
