@@ -142,22 +142,25 @@ export const ApiKeySetup: React.FC<ApiKeySetupProps> = ({
         )}
       </div>
 
-      {/* Clear Urdu 1-minute guide */}
+      {/* Clear Urdu step-by-step guide */}
       <div
         dir="rtl"
         className="font-urdu mb-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-right text-slate-800"
       >
         <p className="text-sm font-bold text-emerald-900 mb-2">
-          1 منٹ میں اپنی مفت Gemini API Key حاصل کرنے کا آسان طریقہ:
+          نیا پروجیکٹ بنا کر مفت Gemini API Key حاصل کرنے کا مکمل طریقہ:
         </p>
         <ol className="list-decimal list-inside space-y-1.5 text-[13.5px] leading-relaxed text-slate-700">
-          <li>نیچے دیے گئے بٹن <strong>&quot;Get Free API Key&quot;</strong> پر کلک کریں۔</li>
-          <li>اپنے کسی بھی Google (Gmail) اکاؤنٹ سے سائن ان کریں۔</li>
-          <li><strong>&quot;Create API key&quot;</strong> پر کلک کر کے اپنی نئی Key کاپی کریں۔</li>
-          <li>وہ Key یہاں نیچے والے باکس میں پیسٹ کریں، <strong>Test Key</strong> دبائیں اور <strong>Save &amp; Continue</strong> پر کلک کریں۔</li>
+          <li>نیچے دیے گئے سبز بٹن &quot;Get Free API Key (Google AI Studio)&quot; پر کلک کریں۔</li>
+          <li>اپنے Gmail اکاؤنٹ سے سائن ان کریں اور شرائط پر ٹک لگا کر Continue / I accept دبائیں۔</li>
+          <li>صفحے کے اوپر دائیں جانب &quot;Create API key&quot; بٹن پر کلک کریں۔</li>
+          <li>اگر &quot;Create a new project&quot; یا پروجیکٹ کا نام پوچھا جائے تو وہاں کوئی بھی سادہ نام لکھ دیں (مثلاً: My School App یا اپنا نام) اور &quot;Create project&quot; پر کلک کریں۔</li>
+          <li>پروجیکٹ منتخب کرنے کے بعد نیچے نیلے بٹن &quot;Create API key in new project&quot; (یا Create key) پر کلک کریں اور 5 سیکنڈ انتظار کریں۔</li>
+          <li>اسکرین پر AIza... سے شروع ہونے والی ایک لمبی Key ظاہر ہوگی—اس کے ساتھ بنے Copy آئیکن (یا Copy بٹن) پر کلک کر کے اسے کاپی کریں۔</li>
+          <li>واپس اس ایپ پر آ کر نیچے &quot;Personal Gemini API Key&quot; والے باکس میں Key پیسٹ کریں، &quot;Test Key&quot; دبائیں اور پھر &quot;Save &amp; Continue&quot; پر کلک کریں۔</li>
         </ol>
         <p className="mt-2.5 text-xs text-emerald-800">
-          نوٹ: آپ کی API Key صرف آپ کے اسی موبائل/لیپ ٹاپ براؤزر میں محفوظ رہتی ہے اور کسی دوسرے استاد کے ساتھ شیئر نہیں ہوتی۔
+          نوٹ: آپ کی API Key صرف آپ کے اسی موبائل/لیپ ٹاپ براؤزر میں محفوظ رہتی ہے اور کسی کے ساتھ شیئر نہیں ہوتی۔
         </p>
       </div>
 
