@@ -3,6 +3,7 @@ import {
   FileText,
   KeyRound,
   LogOut,
+  PlayCircle,
   ScanLine,
   ShieldCheck,
   FileCheck2,
@@ -20,6 +21,7 @@ import {ResultDashboardTab} from '@/src/components/ResultDashboardTab';
 import {StudentResultCard} from '@/src/components/StudentResultCard';
 import {BatchResultReport} from '@/src/components/BatchResultReport';
 import {SubscriptionGate} from '@/src/components/SubscriptionGate';
+import {VideoGuideTab} from '@/src/components/VideoGuideTab';
 import {useOnlineStatus} from '@/src/hooks/useOnlineStatus';
 import {onAuthStateChanged} from 'firebase/auth';
 import {auth, isFirebaseConfigured} from '@/src/lib/firebaseConfig';
@@ -442,6 +444,12 @@ export default function App() {
       shortLabel: 'Results',
       icon: <FileCheck2 className="h-4 w-4 shrink-0" />,
     },
+    {
+      id: 'guide',
+      label: 'Video Guide',
+      shortLabel: 'Video Guide',
+      icon: <PlayCircle className="h-4 w-4 shrink-0" />,
+    },
   ];
 
   const resolvedTab: WorkspaceTab =
@@ -613,6 +621,8 @@ export default function App() {
               onGoToChecking={() => changeTab('checking')}
             />
           )}
+
+          {resolvedTab === 'guide' && <VideoGuideTab />}
         </main>
 
         {/* Quiet minimal footer */}
